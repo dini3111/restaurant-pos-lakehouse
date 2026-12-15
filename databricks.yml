@@ -1,0 +1,30 @@
+bundle:
+  name: restaurant-pos-lakehouse
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: "Unity catalog name for the lakehouse"
+    default: "edw"
+  env:
+    description: "Environment prefix for schemas (dev,qa,prod)"
+    default: "dev"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      env: "dev"
+  qa:
+    mode: development
+    variables:
+      env: "qa"
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/reddydinesh3111@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      env: "prod"
