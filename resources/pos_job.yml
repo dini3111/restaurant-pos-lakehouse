@@ -1,0 +1,18 @@
+resources:
+  jobs:
+    pos_pipeline_job:
+      name: "[${bundle.target}] Restaurant POS Lakehouse Pipeline"
+      environments:
+        - environment_key: default
+          spec:
+            client: "2"
+      tasks:
+        - task_key: ingest_bronze
+          environment_key: default
+          spark_python_task:
+            python_file: ../src/bronze/ingest_bronze.py
+            parameters:
+              - "--catalog"
+              - "${var.catalog}"
+              - "--env"
+              - "${var.env}"
